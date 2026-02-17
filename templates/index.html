@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SheShield 360 | Global Safety Command Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+        body { 
+            display:flex; 
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://c4.wallpaperflare.com/wallpaper/403/17/800/anime-girls-digital-art-artwork-shield-wallpaper-preview.jpg');
+            background-size: cover; background-attachment: fixed; background-position: center;
+        }
+        .sidebar { width:260px; height:100vh; background:rgba(20, 20, 40, 0.95); color:white; padding:25px; position:fixed; backdrop-filter: blur(10px); z-index: 1000; }
+        .main { margin-left:260px; flex:1; padding:40px; }
+        
+        /* SOS Button Styling */
+        .sos-btn { background: linear-gradient(45deg, #ff0000, #b30000); color:white; border:none; padding:18px 45px; border-radius:50px; font-weight:bold; cursor:pointer; font-size:22px; box-shadow: 0 10px 20px rgba(255,0,0,0.4); transition: 0.3s; }
+        .sos-btn:hover { transform: scale(1.05); box-shadow: 0 15px 25px rgba(255,0,0,0.6); }
+
+        /* Grid for Core Features */
+        .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:25px; margin-bottom:40px; }
+        .card { background:rgba(255, 255, 255, 0.9); padding:35px; border-radius:20px; text-align:center; cursor:pointer; transition: 0.4s; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .card:hover { transform: translateY(-10px); background: #fff; border-color: #ff0000; box-shadow: 0 15px 30px rgba(255,0,0,0.2); }
+        .card i { font-size:50px; color:#1a1a2e; margin-bottom:20px; }
+
+        /* Emergency Helplines */
+        .h-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:15px; margin-top:20px; margin-bottom: 40px; }
+        .h-card { background: white; padding:20px; border-radius:15px; text-align:center; border-bottom: 5px solid #ff0000; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .h-card h3 { color: #ff0000; font-size: 26px; margin-bottom: 5px; }
+
+        /* App Store Integration Cards */
+        .app-card { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 18px; text-align: center; border: 1px solid #ddd; transition: 0.3s; }
+        .app-card:hover { border-color: #007bff; background: #fff; }
+        .app-card h3 { margin-bottom: 10px; color: #1a1a2e; }
+        .dl-btn { background: #007bff; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; display: inline-block; margin-top: 15px; font-size: 14px; font-weight: bold; transition: 0.3s; }
+        .dl-btn:hover { background: #0056b3; transform: scale(1.05); }
+        
+        h2 { color: #1a1a2e; margin-bottom: 25px; border-left: 5px solid #ff0000; padding-left: 15px; }
+    </style>
+</head>
+<body>
+    <audio id="siren" src="https://www.soundjay.com/buttons/sounds/beep-01a.mp3" loop></audio>
+
+    <div class="sidebar">
+        <h1 style="color:#ff4d4d; font-size: 28px; margin-bottom: 10px;">SheShield 360</h1>
+        <hr style="border: 0.5px solid rgba(255,255,255,0.1);">
+        <p style="margin-top:40px; font-size: 15px; color: #00ff00;"><i class="fas fa-check-circle"></i> GPS Tracking: ACTIVE</p>
+        <p style="margin-top:20px; font-size: 15px; color: #00ff00;"><i class="fas fa-check-circle"></i> Voice Monitor: LISTENING</p>
+        <p style="margin-top:20px; font-size: 15px; color: #00ff00;"><i class="fas fa-shield-alt"></i> System Secure</p>
+    </div>
+
+    <div class="main">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;">
+            <h2>Safety Control Dashboard</h2>
+            <button class="sos-btn" onclick="triggerFullSOS()">🚨 TRIGGER FULL SOS</button>
+        </div>
+
+        <div class="grid">
+            <div class="card" onclick="sendSMS()">
+                <i class="fas fa-map-marker-alt" style="color: #e74c3c;"></i>
+                <h3>Track Location</h3>
+                <p>Sends Real-Time GPS via SMS</p>
+            </div>
+            <div class="card" onclick="sendCall()">
+                <i class="fas fa-phone-alt" style="color: #2ecc71;"></i>
+                <h3>Voice Call</h3>
+                <p>Automated Twilio Emergency Call</p>
+            </div>
+            <div class="card" onclick="sendEmail()">
+                <i class="fas fa-envelope" style="color: #3498db;"></i>
+                <h3>Email Alert</h3>
+                <p>Instant Email to Guardian</p>
+            </div>
+        </div>
+
+        <h2>Immediate Assistance</h2>
+        <div class="h-grid">
+            <div class="h-card"><h3>112</h3><p>National Emergency</p></div>
+            <div class="h-card"><h3>1091</h3><p>Women Helpline</p></div>
+            <div class="h-card"><h3>100</h3><p>Police Control</p></div>
+            <div class="h-card"><h3>1098</h3><p>Child Helpline</p></div>
+        </div>
+
+        <h2>Integrated Safety Apps</h2>
+        <div class="grid">
+            <div class="app-card">
+                <i class="fas fa-shield-virus" style="font-size: 30px; color: #007bff; margin-bottom: 10px;"></i>
+                <h3>Kavalan SOS</h3>
+                <p>Direct TN Police Connection</p>
+                <a href="https://play.google.com/store/apps/details?id=com.amtex.kavalan" class="dl-btn" target="_blank">
+                    <i class="fab fa-google-play"></i> Get on Play Store
+                </a>
+            </div>
+            <div class="app-card">
+                <i class="fas fa-flag" style="font-size: 30px; color: #007bff; margin-bottom: 10px;"></i>
+                <h3>112 India</h3>
+                <p>Centralized Response System</p>
+                <a href="https://play.google.com/store/apps/details?id=in.cdac.erss.pda.emergency.app" class="dl-btn" target="_blank">
+                    <i class="fab fa-google-play"></i> Get on Play Store
+                </a>
+            </div>
+            <div class="app-card">
+                <i class="fas fa-map-marked-alt" style="font-size: 30px; color: #007bff; margin-bottom: 10px;"></i>
+                <h3>SafetiPin</h3>
+                <p>Analyze Safety of Areas</p>
+                <a href="https://play.google.com/store/apps/details?id=com.safetipin.safetipin" class="dl-btn" target="_blank">
+                    <i class="fab fa-google-play"></i> Get on Play Store
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const geoOptions = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
+
+        function sendCall() {
+            fetch('/trigger_call', { method: 'POST' })
+            .then(res => res.json()).then(data => alert("📞 Voice Call Status: " + data.message));
+        }
+
+        function sendSMS() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    fetch('/trigger_sms', { 
+                        method: 'POST', 
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ lat: pos.coords.latitude, lon: pos.coords.longitude }) 
+                    })
+                    .then(res => res.json()).then(data => alert("📩 High Accuracy SMS Sent!"));
+                }, (err) => {
+                    alert("⚠️ Error: Please enable Location Access to use this feature.");
+                }, geoOptions);
+            }
+        }
+
+        function sendEmail() {
+            fetch('/trigger_email', { method: 'POST' })
+            .then(res => res.json()).then(data => alert("📧 Email Alert Status: " + data.message));
+        }
+
+        function triggerFullSOS() {
+            document.getElementById('siren').play();
+            sendCall(); sendEmail(); sendSMS();
+            alert("🚨 ALL SYSTEMS TRIGGERED! Alerts Sent.");
+        }
+
+        // Hands-free Voice Activation
+        window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (window.SpeechRecognition) {
+            const rec = new SpeechRecognition();
+            rec.continuous = true;
+            rec.onresult = (e) => {
+                const text = e.results[e.results.length - 1][0].transcript.toLowerCase();
+                if (text.includes("help")) triggerFullSOS();
+            };
+            rec.start();
+        }
+    </script>
+</body>
+</html>

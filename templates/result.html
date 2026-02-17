@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        .result-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .Original { color: green; }
+        .Edited { color: red; }
+    </style>
+</head>
+<body>
+    <div class="result-card">
+        <h2>Analysis Result</h2>
+        <img src="{{ img_path }}" width="200px" style="border-radius: 10px;">
+        <h1 class="{{ status }}">Status: {{ status }}</h1>
+        <p>Details: {{ confidence }}</p>
+        <button onclick="window.location.href='/'">Back to Dashboard</button>
+    </div>
+</body>
+</html>
